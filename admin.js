@@ -1,5 +1,10 @@
-// ── Admin password ────────────────────────────────────────────
-const ADMIN_PASSWORD = 'Neesha@2024'; // change this
+// ── Admin password hash (SHA-256) ────────────────────────────
+// The actual password is NOT stored here — only its hash.
+// To change your password:
+//   1. Go to https://emn178.github.io/online-tools/sha256.html
+//   2. Type your new password and copy the hash
+//   3. Replace the string below with your new hash
+const PASSWORD_HASH = '40aef9f7b47749faaac68dfbaef18907ca21754fd08871687acb75da4d3fdcd4';
 
 // ── Storage keys (must match app.js) ─────────────────────────
 const KEY_ITEMS   = 'nk_items';
@@ -9,9 +14,17 @@ const KEY_SERVING = 'nk_serving_days';
 // ── Auth ──────────────────────────────────────────────────────
 function isLoggedIn() { return sessionStorage.getItem('nk_admin') === '1'; }
 
-document.getElementById('login-form').addEventListener('submit', e => {
+async function hashPassword(password) {
+  const data = new TextEncoder().encode(password);
+  const buf  = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+document.getElementById('login-form').addEventListener('submit', async e => {
   e.preventDefault();
-  if (document.getElementById('admin-password').value === ADMIN_PASSWORD) {
+  const entered = document.getElementById('admin-password').value;
+  const hash    = await hashPassword(entered);
+  if (hash === PASSWORD_HASH) {
     sessionStorage.setItem('nk_admin', '1');
     showDashboard();
   } else {
