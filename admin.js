@@ -1,5 +1,5 @@
 // ── Admin password ────────────────────────────────────────────
-const ADMIN_PASSWORD = 'neesha@kitchen'; // change this
+const ADMIN_PASSWORD = 'Neesha@2024'; // change this
 
 // ── Storage keys (must match app.js) ─────────────────────────
 const KEY_ITEMS   = 'nk_items';
