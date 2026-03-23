@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neesha's Kitchen</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>🌿 Neesha's Kitchen</h1>
+      <p class="tagline">Pure Vegetarian Indian Food &nbsp;·&nbsp; Every Saturday</p>
+    </div>
+    <button id="cart-toggle" class="cart-btn">
+      🛒 Cart <span id="cart-count" class="badge">0</span>
+    </button>
+  </header>
+
+  <div id="serving-banner">
+    <span id="serving-text">Loading menu…</span>
+  </div>
+
+  <main>
+    <section id="menu-section">
+      <div id="category-tabs"></div>
+      <div id="menu-grid"></div>
+    </section>
+
+    <aside id="cart-panel">
+      <h2>Your Cart</h2>
+      <ul id="cart-list"></ul>
+      <div id="cart-footer">
+        <div class="total-row">
+          <span>Total</span>
+          <strong>£<span id="cart-total">0.00</span></strong>
+        </div>
+        <button id="checkout-btn">Proceed to Order</button>
+        <button id="clear-cart-btn">Clear Cart</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Order form modal -->
+  <div id="order-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h2>Complete Your Order</h2>
+      <p class="modal-subtitle">Pickup: <strong id="order-date-label"></strong></p>
+      <form id="order-form" novalidate>
+        <label>Full Name *
+          <input type="text" id="cust-name" required placeholder="Your full name"/>
+        </label>
+        <label>Email *
+          <input type="email" id="cust-email" required placeholder="your@email.com"/>
+        </label>
+        <label>Phone
+          <input type="tel" id="cust-phone" placeholder="Optional"/>
+        </label>
+        <label>Notes / Special Requests
+          <textarea id="cust-notes" rows="2" placeholder="Allergies, spice level, etc."></textarea>
+        </label>
+        <p id="form-error" class="form-error hidden"></p>
+        <div class="modal-actions">
+          <button type="submit" id="submit-order-btn">Place Order</button>
+          <button type="button" id="cancel-order-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Success modal -->
+  <div id="confirm-modal" class="modal-overlay hidden">
+    <div class="modal-box confirm-box">
+      <div class="confirm-icon">✅</div>
+      <h2>Order Placed!</h2>
+      <p id="confirm-message"></p>
+      <button id="confirm-close-btn">Done</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Neesha's Kitchen &nbsp;|&nbsp; <a href="admin.html">Admin</a></p>
+  </footer>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
